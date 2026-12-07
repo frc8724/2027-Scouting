@@ -721,19 +721,16 @@ matchList[4] = ['41', '42', '43', '44', '45', '46', '47', '48', '49', '50', 'pla
 matchList[5] = ['51', '52', '53', '54', '55', '56', '57', '58', '59', '60', 'placeholder']
 matchList[6] = ['61', '62', '63', '64', '65', '66', '67', '68', '69', '70', 'placeholder']
 batchList = ['1', '2', '3', '4', '5', '6', '7', 'do not select']
-teamList = [0, 0, 0, 0, 0, 0, 0]
+teamList = [0, 0, 0, 0, 0]
 #replace these with actual team lists before compile
 #the lists can be pruned if needed, the dropdowns automatically handle them.
-teamList[0] = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'placeholder']
-teamList[1] = ['11', '12', '13', '14', '15', '16', '17', '18', '19', '20', 'placeholder']
-teamList[2] = ['21', '22', '23', '24', '25', '26', '27', '28', '29', '30', 'placeholder']
-teamList[3] = ['31', '32', '33', '34', '35', '36', '37', '38', '39', '40', 'placeholder']
-teamList[4] = ['41', '42', '43', '44', '45', '46', '47', '48', '49', '50', 'placeholder']
-teamList[5] = ['51', '52', '53', '54', '55', '56', '57', '58', '59', '60', 'placeholder']
-teamList[6] = ['61', '62', '63', '64', '65', '66', '67', '68', '69', '70', 'placeholder']
-batchList2 = ['1', '2', '3', '4', '5', '6', '7', 'do not select']
+teamList[0] = ['69', '88', '125', '157', '246', '1073', '1761', '2084', '3205', '3566', 'placeholder']
+teamList[1] = ['3958', '4034', '4169', '4176', '4311', '4546', '4761', '5000', '5563', '5735', 'placeholder']
+teamList[2] = ['5813', '5962', '6153', '6201', '6324', '6731', '8604', '8626', '8724', '9443', 'placeholder']
+teamList[3] = ['9729', '10063', '10156', '10912', '10973', 'placeholder', 'placeholder', 'placeholder', 'placeholder', 'placeholder', 'placeholder']
+batchList2 = ['1', '2', '3', '4', 'do not select']
 positionList = ["Red 1", "Red 2", "Red 3", "Blue 1", "Blue 2", "Blue 3", "placeholder"]
-scoutList = ["Default Scout", "New Scout", "Scouts Go", "Here In", "Production Please", "Thank You", "placeholder"]
+scoutList = ["Derek", "Eli H", "Elijah M", "David", "Isaiah", "Matthew", "Sam", "Joshua", "Harmony", "placeholder"]
 towerList = ['1', '2', '3', 'placeholder']
 startPositions = ['Left Trench', 'Left Bump', "Hub", 'Right Bump', 'Right Trench', 'placeholder']
 winnerList = ['Red', 'Blue', 'Tie', "placeholder"]
@@ -1000,8 +997,6 @@ def drawTeleopMenu(fuelX, fuelY, fuelW, fuelH, fuelFont, displayX, displayY, dis
         teleSwipesPlus1.isClicked(event2)
         teleSwipesMinus1.isClicked(event2)
         closeButton.isClicked(event2)
-        teleSwipesPlus1.isClicked(event2)
-        teleSwipesMinus1.isClicked(event2)
         defenseCheck.isClicked(event2)
         depotCheck.isClicked(event2)
         outpostCheck.isClicked(event2)
@@ -1179,8 +1174,9 @@ def drawEndgameMenu(displayX, displayY, displayW, displayH, startX, startY, star
         if inputActive == True:
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_BACKSPACE:
-                    notes = notes[:-1]
-                elif event.key == pygame.K_RETURN:
+                    if len(notes) > 0:
+                        notes = notes[:-1]
+                elif event.key == pygame.K_RETURN or event.key == pygame.K_KP_ENTER:
                     notes += "\n"
                 else:
                     pass
@@ -1222,7 +1218,11 @@ def drawEndgameMenu(displayX, displayY, displayW, displayH, startX, startY, star
     else:
         screen.blit(hugeFont.render(f'00:0{remainingTime}', True, timerColor), (timeX2*xMult, timeY2*yMult))
 
-    screen.blit(boldFont.render(renderedNotes, True, BLACK), ((noteX*xMult, noteY*yMult)))
+    lineHeight = boldFont.get_linesize() # text line height
+    for line in renderedNotes.split('\n'):
+        # split note upon a \n, required because thsi is a pygame-ce feature, but buildozer cannot compile ce, so this is the workaround for base pygame.
+        screen.blit(boldFont.render(line, True, BLACK), ((noteX*xMult, noteY*yMult)))
+        noteY += lineHeight
 
     if notes == '' and inputActive == False:
         if thinDesc == True:
