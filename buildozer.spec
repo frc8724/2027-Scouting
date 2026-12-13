@@ -112,6 +112,9 @@ android.permissions = android.permission.WRITE_EXTERNAL_STORAGE,android.permissi
 # (int) Target Android API, should be as high as possible.
 #android.api = 36
 
+# (str) Android build tools version
+android.build_tools = 37.0.0
+
 # (int) Minimum API your APK / AAB will support.
 android.minapi = 21
 

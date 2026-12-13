@@ -47,7 +47,8 @@ jobs:
           python -m pip install --upgrade pip setuptools wheel
           pip install cython==0.29.34
           pip install pygame kivy buildozer
-
+          python -c 'import buildozer.targets.android as a, pathlib, re; p = pathlib.Path(a.__file__); s = re.sub(r"build-tools;\{[^}]*\}", "build-tools;37.0.0", p.read_text()); assert "build-tools;37.0.0" in s; p.write_text(s); print("Patched build-tools -> 37.0.0")'
+          
     - name: File cleanup/free space so Buildozer gets enough room to work
       run: |
         mv phonePortrait.py main.py
